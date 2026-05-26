@@ -1,0 +1,9 @@
+# Continuous Monitoring GRC — Python utility requirements
+# Keep this list short and obvious. Stdlib is the default.
+
+# Nothing required for the scripts as written; they use stdlib only.
+# Uncomment if you decide to add the optional features called out in the script comments:
+
+# pyyaml>=6.0           # if you choose to load catalogs from YAML
+# requests>=2.31        # if you wire the evidence collector to a real API
+# python-dateutil>=2.8  # if you need flexible date parsing for ingested CSVs

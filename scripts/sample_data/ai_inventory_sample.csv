@@ -1,0 +1,11 @@
+asset_id,name,category,subtype,risk_tier,deployment_stage,business_domain,data_sensitivity,owner,nist_csf_relevant,conmon_in_scope
+AI-001,Customer support copilot,ai_system,customer_facing_app,High,Production,Retail,Restricted,Product Mgmt,GV.OV-01;PR.AT-01;DE.CM-01,TRUE
+AI-002,Internal knowledge assistant,ai_system,internal_decision_system,Medium,Production,Internal,Confidential,Knowledge Mgmt,GV.OV-01;PR.DS-01,TRUE
+AI-003,Fraud-scoring model,ai_model,classical_ml_model,Critical,Production,Finance,Restricted,Risk Analytics,GV.OV-01;DE.AE-02;PR.DS-01,TRUE
+AI-004,Underwriting assist (LLM),ai_system,internal_decision_system,Critical,Pre-production,Insurance,Restricted,Underwriting,GV.OV-01;PR.AA-01;DE.AE-02,TRUE
+AI-005,Marketing content generator,ai_system,embedded_in_product,Low,Production,Marketing,Internal,Marketing Ops,GV.OV-01,FALSE
+AI-006,Code-completion (Copilot),ai_system,third_party_saas_with_ai,Low,Production,Engineering,Internal,Eng Productivity,GV.OV-01,FALSE
+AI-007,Hiring-shortlist model,ai_model,classical_ml_model,Critical,Pre-production,HR,Restricted,People Ops,GV.OV-01;PR.AA-01;DE.AE-02,TRUE
+AI-008,Vendor-risk RAG assistant,ai_system,internal_decision_system,Medium,Production,GRC,Confidential,GRC,GV.OV-01;PR.DS-01,TRUE
+AI-009,Document summarization agent,ai_system,agentic_or_autonomous_system,High,Pre-production,Legal,Restricted,Legal Ops,GV.OV-01;PR.AA-05;DE.CM-01,TRUE
+AI-010,Sales lead scoring,ai_model,classical_ml_model,Medium,Production,Sales,Confidential,Revenue Ops,GV.OV-01,TRUE

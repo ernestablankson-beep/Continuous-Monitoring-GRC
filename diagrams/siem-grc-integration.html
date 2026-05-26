@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SIEM / GRC Integration Architecture &mdash; Continuous Monitoring GRC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#0F172A; --muted:#64748B; --border:#E5E7EB; --bg:#F8FAFC; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; }
+  .page { max-width:1280px; margin:0 auto; padding:24px 24px 40px; }
+  h1 { margin:0 0 4px 0; font-size:22px; }
+  .sub { color:var(--muted); margin-bottom:18px; font-size:13px; }
+  .card { background:#fff; border:1px solid var(--border); border-radius:8px; padding:18px; box-shadow:0 1px 2px rgba(15,23,42,.06); }
+  .legend { margin-top:14px; display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:var(--ink); }
+  .legend .k { display:flex; align-items:center; gap:6px; }
+  .legend .sw { width:14px; height:14px; border-radius:3px; }
+  .footnote { margin-top:12px; color:var(--muted); font-size:12px; }
+  @media print {
+    body { background:#fff; }
+    .page { padding:0; }
+    .card { border:none; box-shadow:none; padding:0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>SIEM / GRC Integration Architecture</h1>
+  <div class="sub">Reference architecture for moving control telemetry into the ConMon evidence store and GRC platform. Vendor-neutral; replace the labeled boxes with your own tooling.</div>
+
+  <div class="card">
+<svg viewBox="0 0 1240 760" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#D97706"/>
+    </marker>
+    <linearGradient id="lg-bg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- swimlane backgrounds -->
+  <rect x="0" y="0" width="1240" height="170" fill="#EFF6FF" opacity=".4"/>
+  <rect x="0" y="170" width="1240" height="170" fill="#ECFDF5" opacity=".4"/>
+  <rect x="0" y="340" width="1240" height="170" fill="#FEF3C7" opacity=".4"/>
+  <rect x="0" y="510" width="1240" height="130" fill="#FAF5FF" opacity=".4"/>
+  <rect x="0" y="640" width="1240" height="120" fill="#F1F5F9" opacity=".4"/>
+
+  <!-- swimlane labels -->
+  <text x="10" y="22" font-weight="700" fill="#1E40AF" font-size="12">SOURCES</text>
+  <text x="10" y="192" font-weight="700" fill="#047857" font-size="12">COLLECTION / NORMALIZATION</text>
+  <text x="10" y="362" font-weight="700" fill="#B45309" font-size="12">ANALYSIS / DETECTION</text>
+  <text x="10" y="532" font-weight="700" fill="#6B21A8" font-size="12">EVIDENCE STORE / GRC</text>
+  <text x="10" y="662" font-weight="700" fill="#334155" font-size="12">CONSUMERS</text>
+
+  <!-- SOURCES row -->
+  <g transform="translate(120,40)">
+    <rect width="130" height="100" rx="6" fill="#fff" stroke="#1E40AF"/>
+    <text x="65" y="22" text-anchor="middle" font-weight="700">Endpoints</text>
+    <text x="65" y="42" text-anchor="middle" fill="#475569" font-size="11">EDR / OS / FIM</text>
+    <text x="65" y="62" text-anchor="middle" fill="#475569" font-size="11">e.g. CrowdStrike,</text>
+    <text x="65" y="78" text-anchor="middle" fill="#475569" font-size="11">Defender, SentinelOne</text>
+  </g>
+  <g transform="translate(265,40)">
+    <rect width="130" height="100" rx="6" fill="#fff" stroke="#1E40AF"/>
+    <text x="65" y="22" text-anchor="middle" font-weight="700">Cloud</text>
+    <text x="65" y="42" text-anchor="middle" fill="#475569" font-size="11">CSPM / CIEM / DSPM</text>
+    <text x="65" y="62" text-anchor="middle" fill="#475569" font-size="11">e.g. Wiz, Prisma,</text>
+    <text x="65" y="78" text-anchor="middle" fill="#475569" font-size="11">Defender for Cloud</text>
+  </g>
+  <g transform="translate(410,40)">
+    <rect width="130" height="100" rx="6" fill="#fff" stroke="#1E40AF"/>
+    <text x="65" y="22" text-anchor="middle" font-weight="700">Identity</text>
+    <text x="65" y="42" text-anchor="middle" fill="#475569" font-size="11">IdP / IGA / PAM</text>
+    <text x="65" y="62" text-anchor="middle" fill="#475569" font-size="11">e.g. Entra ID, Okta,</text>
+    <text x="65" y="78" text-anchor="middle" fill="#475569" font-size="11">SailPoint, CyberArk</text>
+  </g>
+  <g transform="translate(555,40)">
+    <rect width="130" height="100" rx="6" fill="#fff" stroke="#1E40AF"/>
+    <text x="65" y="22" text-anchor="middle" font-weight="700">Network</text>
+    <text x="65" y="42" text-anchor="middle" fill="#475569" font-size="11">NDR / FW / Proxy</text>
+    <text x="65" y="62" text-anchor="middle" fill="#475569" font-size="11">e.g. Palo Alto, Zscaler,</text>
+    <text x="65" y="78" text-anchor="middle" fill="#475569" font-size="11">Darktrace</text>
+  </g>
+  <g transform="translate(700,40)">
+    <rect width="130" height="100" rx="6" fill="#fff" stroke="#1E40AF"/>
+    <text x="65" y="22" text-anchor="middle" font-weight="700">Vuln &amp; Scan</text>
+    <text x="65" y="42" text-anchor="middle" fill="#475569" font-size="11">VM, SAST, DAST, SBOM</text>
+    <text x="65" y="62" text-anchor="middle" fill="#475569" font-size="11">e.g. Tenable, Qualys,</text>
+    <text x="65" y="78" text-anchor="middle" fill="#475569" font-size="11">Snyk, GHAS</text>
+  </g>
+  <g transform="translate(845,40)">
+    <rect width="130" height="100" rx="6" fill="#fff" stroke="#1E40AF"/>
+    <text x="65" y="22" text-anchor="middle" font-weight="700">ITSM / Workflow</text>
+    <text x="65" y="42" text-anchor="middle" fill="#475569" font-size="11">Tickets / Change / CAB</text>
+    <text x="65" y="62" text-anchor="middle" fill="#475569" font-size="11">e.g. ServiceNow, Jira,</text>
+    <text x="65" y="78" text-anchor="middle" fill="#475569" font-size="11">PagerDuty</text>
+  </g>
+  <g transform="translate(990,40)">
+    <rect width="130" height="100" rx="6" fill="#fff" stroke="#1E40AF"/>
+    <text x="65" y="22" text-anchor="middle" font-weight="700">HRIS / CMDB</text>
+    <text x="65" y="42" text-anchor="middle" fill="#475569" font-size="11">People / Asset / Vendor</text>
+    <text x="65" y="62" text-anchor="middle" fill="#475569" font-size="11">e.g. Workday, ServiceNow,</text>
+    <text x="65" y="78" text-anchor="middle" fill="#475569" font-size="11">OneTrust TPRM</text>
+  </g>
+
+  <!-- SOURCES -> COLLECTION arrows -->
+  <line x1="185" y1="140" x2="185" y2="210" stroke="#475569" marker-end="url(#arr)"/>
+  <line x1="330" y1="140" x2="330" y2="210" stroke="#475569" marker-end="url(#arr)"/>
+  <line x1="475" y1="140" x2="475" y2="210" stroke="#475569" marker-end="url(#arr)"/>
+  <line x1="620" y1="140" x2="620" y2="210" stroke="#475569" marker-end="url(#arr)"/>
+  <line x1="765" y1="140" x2="765" y2="210" stroke="#475569" marker-end="url(#arr)"/>
+  <line x1="910" y1="140" x2="910" y2="210" stroke="#475569" marker-end="url(#arr)"/>
+  <line x1="1055" y1="140" x2="1055" y2="210" stroke="#475569" marker-end="url(#arr)"/>
+
+  <!-- COLLECTION row: two clusters -->
+  <g transform="translate(120,210)">
+    <rect width="635" height="120" rx="6" fill="#fff" stroke="#047857"/>
+    <text x="318" y="22" text-anchor="middle" font-weight="700">Log Pipeline + SIEM</text>
+    <text x="318" y="44" text-anchor="middle" fill="#475569" font-size="11">Collectors / Forwarders | Parsing &amp; Normalization | Enrichment (CMDB, IdP, Threat Intel)</text>
+    <rect x="20" y="60" width="180" height="46" rx="4" fill="#ECFDF5" stroke="#047857"/>
+    <text x="110" y="82" text-anchor="middle" font-weight="600" font-size="12">Splunk / Sentinel /</text>
+    <text x="110" y="98" text-anchor="middle" font-weight="600" font-size="12">Chronicle / Elastic</text>
+    <rect x="220" y="60" width="180" height="46" rx="4" fill="#ECFDF5" stroke="#047857"/>
+    <text x="310" y="82" text-anchor="middle" font-weight="600" font-size="12">Kafka / Cribl /</text>
+    <text x="310" y="98" text-anchor="middle" font-weight="600" font-size="12">Logstash bus</text>
+    <rect x="420" y="60" width="200" height="46" rx="4" fill="#ECFDF5" stroke="#047857"/>
+    <text x="520" y="82" text-anchor="middle" font-weight="600" font-size="12">Long-term store</text>
+    <text x="520" y="98" text-anchor="middle" font-weight="600" font-size="12">(S3 / Blob; immutable)</text>
+  </g>
+  <g transform="translate(775,210)">
+    <rect width="345" height="120" rx="6" fill="#fff" stroke="#047857"/>
+    <text x="172" y="22" text-anchor="middle" font-weight="700">Non-log evidence pipelines</text>
+    <text x="172" y="44" text-anchor="middle" fill="#475569" font-size="11">Scheduled pulls + webhook receivers</text>
+    <rect x="15" y="60" width="155" height="46" rx="4" fill="#ECFDF5" stroke="#047857"/>
+    <text x="92" y="82" text-anchor="middle" font-weight="600" font-size="12">Scan-result</text>
+    <text x="92" y="98" text-anchor="middle" font-weight="600" font-size="12">collector</text>
+    <rect x="180" y="60" width="155" height="46" rx="4" fill="#ECFDF5" stroke="#047857"/>
+    <text x="257" y="82" text-anchor="middle" font-weight="600" font-size="12">ITSM webhook</text>
+    <text x="257" y="98" text-anchor="middle" font-weight="600" font-size="12">handler</text>
+  </g>
+
+  <!-- COLLECTION -> ANALYSIS -->
+  <line x1="437" y1="330" x2="437" y2="380" stroke="#475569" marker-end="url(#arr)"/>
+  <line x1="947" y1="330" x2="947" y2="380" stroke="#475569" marker-end="url(#arr)"/>
+
+  <!-- ANALYSIS row -->
+  <g transform="translate(120,380)">
+    <rect width="635" height="120" rx="6" fill="#fff" stroke="#B45309"/>
+    <text x="318" y="22" text-anchor="middle" font-weight="700">Detection &amp; Correlation</text>
+    <text x="318" y="44" text-anchor="middle" fill="#475569" font-size="11">SIEM correlation rules tagged with control IDs | Coverage by MITRE ATT&amp;CK | Threat-intel join</text>
+    <rect x="20" y="60" width="180" height="46" rx="4" fill="#FEF3C7" stroke="#B45309"/>
+    <text x="110" y="82" text-anchor="middle" font-weight="600" font-size="12">Detection rules</text>
+    <text x="110" y="98" text-anchor="middle" font-weight="600" font-size="12">(tagged AU-6 / SI-4)</text>
+    <rect x="220" y="60" width="180" height="46" rx="4" fill="#FEF3C7" stroke="#B45309"/>
+    <text x="310" y="82" text-anchor="middle" font-weight="600" font-size="12">UEBA / Anomaly</text>
+    <text x="310" y="98" text-anchor="middle" font-weight="600" font-size="12">detection</text>
+    <rect x="420" y="60" width="200" height="46" rx="4" fill="#FEF3C7" stroke="#B45309"/>
+    <text x="520" y="82" text-anchor="middle" font-weight="600" font-size="12">SOAR enrichment</text>
+    <text x="520" y="98" text-anchor="middle" font-weight="600" font-size="12">(e.g. Splunk SOAR, Tines)</text>
+  </g>
+  <g transform="translate(775,380)">
+    <rect width="345" height="120" rx="6" fill="#fff" stroke="#B45309"/>
+    <text x="172" y="22" text-anchor="middle" font-weight="700">Non-log rules</text>
+    <text x="172" y="44" text-anchor="middle" fill="#475569" font-size="11">Findings: CSPM / vuln / change / attestations</text>
+    <rect x="15" y="60" width="155" height="46" rx="4" fill="#FEF3C7" stroke="#B45309"/>
+    <text x="92" y="82" text-anchor="middle" font-weight="600" font-size="12">Severity scoring +</text>
+    <text x="92" y="98" text-anchor="middle" font-weight="600" font-size="12">dedup</text>
+    <rect x="180" y="60" width="155" height="46" rx="4" fill="#FEF3C7" stroke="#B45309"/>
+    <text x="257" y="82" text-anchor="middle" font-weight="600" font-size="12">Control mapping</text>
+    <text x="257" y="98" text-anchor="middle" font-weight="600" font-size="12">(NIST + catalog)</text>
+  </g>
+
+  <!-- ANALYSIS -> GRC -->
+  <line x1="437" y1="500" x2="437" y2="550" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="947" y1="500" x2="947" y2="550" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- EVIDENCE STORE / GRC row -->
+  <g transform="translate(120,550)">
+    <rect width="1000" height="80" rx="6" fill="#fff" stroke="#6B21A8"/>
+    <text x="500" y="22" text-anchor="middle" font-weight="700">Evidence Store (immutable, hashed, indexed by control + time + system) -> GRC platform</text>
+    <text x="500" y="44" text-anchor="middle" fill="#475569" font-size="11">e.g. AWS S3 + Glacier / Azure Blob + Archive ; GRC = ServiceNow GRC / Archer / Hyperproof / OneTrust / LogicGate / Drata / Vanta</text>
+    <text x="500" y="64" text-anchor="middle" fill="#475569" font-size="11">Catalog rows updated with freshness, band, owner; POA&amp;Ms auto-aged; OSCAL exports on demand</text>
+  </g>
+
+  <!-- GRC -> CONSUMERS -->
+  <line x1="620" y1="630" x2="620" y2="670" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- CONSUMERS row -->
+  <g transform="translate(120,670)">
+    <rect width="200" height="70" rx="6" fill="#fff" stroke="#334155"/>
+    <text x="100" y="25" text-anchor="middle" font-weight="700">Executive Dashboard</text>
+    <text x="100" y="45" text-anchor="middle" fill="#475569" font-size="11">Power BI / Tableau</text>
+    <text x="100" y="60" text-anchor="middle" fill="#475569" font-size="11">Monthly + quarterly</text>
+  </g>
+  <g transform="translate(330,670)">
+    <rect width="200" height="70" rx="6" fill="#fff" stroke="#334155"/>
+    <text x="100" y="25" text-anchor="middle" font-weight="700">Control Owners</text>
+    <text x="100" y="45" text-anchor="middle" fill="#475569" font-size="11">Daily action queue</text>
+    <text x="100" y="60" text-anchor="middle" fill="#475569" font-size="11">+ exceptions</text>
+  </g>
+  <g transform="translate(540,670)">
+    <rect width="200" height="70" rx="6" fill="#fff" stroke="#334155"/>
+    <text x="100" y="25" text-anchor="middle" font-weight="700">Auditor (1L/2L/3L)</text>
+    <text x="100" y="45" text-anchor="middle" fill="#475569" font-size="11">Read-only evidence</text>
+    <text x="100" y="60" text-anchor="middle" fill="#475569" font-size="11">self-service</text>
+  </g>
+  <g transform="translate(750,670)">
+    <rect width="200" height="70" rx="6" fill="#fff" stroke="#334155"/>
+    <text x="100" y="25" text-anchor="middle" font-weight="700">Authorizing Official</text>
+    <text x="100" y="45" text-anchor="middle" fill="#475569" font-size="11">POA&amp;M / ATO refresh</text>
+    <text x="100" y="60" text-anchor="middle" fill="#475569" font-size="11">(FedRAMP/FISMA)</text>
+  </g>
+  <g transform="translate(960,670)">
+    <rect width="200" height="70" rx="6" fill="#fff" stroke="#334155"/>
+    <text x="100" y="25" text-anchor="middle" font-weight="700">Regulator</text>
+    <text x="100" y="45" text-anchor="middle" fill="#475569" font-size="11">via Legal channels</text>
+    <text x="100" y="60" text-anchor="middle" fill="#475569" font-size="11">scheduled + ad hoc</text>
+  </g>
+
+  <!-- side: response loop -->
+  <g transform="translate(1145,260)">
+    <text x="0" y="0" font-weight="700" fill="#D97706" font-size="11">Response loop</text>
+  </g>
+  <line x1="1130" y1="440" x2="1130" y2="270" stroke="#D97706" stroke-dasharray="6 4" marker-end="url(#arr-amber)"/>
+  <text x="1150" y="350" font-size="11" fill="#D97706" transform="rotate(-90 1150 350)">SOAR -&gt; auto-remediate</text>
+
+</svg>
+
+    <div class="legend">
+      <div class="k"><span class="sw" style="background:#1E40AF22; border:1px solid #1E40AF;"></span>Sources</div>
+      <div class="k"><span class="sw" style="background:#04785722; border:1px solid #047857;"></span>Collection / normalization</div>
+      <div class="k"><span class="sw" style="background:#B4530922; border:1px solid #B45309;"></span>Analysis / detection</div>
+      <div class="k"><span class="sw" style="background:#6B21A822; border:1px solid #6B21A8;"></span>Evidence store / GRC</div>
+      <div class="k"><span class="sw" style="background:#33415522; border:1px solid #334155;"></span>Consumers</div>
+    </div>
+    <div class="footnote">
+      Vendor names are illustrative. Replace boxes with the tooling you actually use, keeping the swimlane logic intact.
+      The control-mapping step in the Analysis swimlane is what turns SIEM-style telemetry into GRC-grade evidence &mdash; do not skip it.
+    </div>
+  </div>
+</div>
+</body>
+</html>

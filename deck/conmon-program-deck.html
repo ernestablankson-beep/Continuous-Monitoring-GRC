@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Continuous Monitoring GRC &mdash; Program Deck</title>
+<style>
+  :root {
+    --ink:#0F172A; --ink-2:#334155; --muted:#64748B; --border:#E5E7EB;
+    --bg:#0B1220; --accent:#2563EB; --accent-2:#7C3AED;
+    --panel:#FFFFFF; --green:#16A34A; --amber:#F59E0B; --red:#DC2626;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--ink);
+               font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; }
+  .deck { display:flex; flex-direction:column; gap:32px; padding:32px; align-items:center; }
+  .slide {
+    width:1280px; height:720px; background:var(--panel); border-radius:8px; overflow:hidden;
+    box-shadow:0 8px 24px rgba(0,0,0,.35); display:flex; flex-direction:column;
+    page-break-after:always;
+  }
+  .slide-header { display:flex; justify-content:space-between; align-items:center;
+                  padding:20px 40px; border-bottom:1px solid var(--border); }
+  .slide-header .title { font-size:14px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-weight:700; }
+  .slide-header .num { font-size:12px; color:var(--muted); }
+  .slide-body { flex:1; padding:32px 48px; overflow:hidden; }
+  .slide-footer { border-top:1px solid var(--border); padding:10px 40px;
+                  display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
+
+  h1.title { font-size:42px; font-weight:700; line-height:1.1; margin:0 0 14px 0; color:var(--ink); }
+  h2.subtitle { font-size:18px; font-weight:500; line-height:1.45; margin:0; color:var(--ink-2); }
+
+  /* cover */
+  .cover { background:linear-gradient(135deg,#0B1220 0%, #1E293B 50%, #312E81 100%); color:#FFF; }
+  .cover .slide-header, .cover .slide-footer { border-color:rgba(255,255,255,.1); color:#94A3B8; }
+  .cover .slide-body { display:flex; flex-direction:column; justify-content:center; }
+  .cover h1 { color:#FFF; font-size:56px; line-height:1.05; }
+  .cover h2 { color:#CBD5E1; font-size:22px; max-width:900px; margin-top:18px; }
+  .cover .tag { display:inline-block; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2);
+                color:#E2E8F0; padding:6px 14px; border-radius:999px; font-size:12px; margin-bottom:24px; }
+  .cover .footer-row { margin-top:32px; display:flex; gap:30px; color:#94A3B8; font-size:14px; }
+
+  /* generic body */
+  .lede { font-size:24px; line-height:1.35; margin:0 0 22px 0; color:var(--ink); font-weight:500; }
+  .point-list { list-style:none; padding:0; margin:0; }
+  .point-list li { padding:12px 0; border-bottom:1px solid var(--border); display:flex; gap:14px; align-items:flex-start;
+                   font-size:17px; line-height:1.45; }
+  .point-list li:last-child { border-bottom:none; }
+  .point-list .marker { width:26px; height:26px; border-radius:50%; background:var(--accent); color:#FFF;
+                        font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .point-list b { color:var(--ink); }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; }
+  .col-card { background:#F8FAFC; border:1px solid var(--border); border-radius:8px; padding:18px 22px; }
+  .col-card h3 { margin:0 0 8px 0; font-size:18px; color:var(--ink); }
+  .col-card p { margin:0; font-size:14px; line-height:1.5; color:var(--ink-2); }
+  .col-card .label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+
+  /* planes diagram */
+  .planes { display:flex; flex-direction:column; gap:14px; margin-top:14px; }
+  .plane { background:#F8FAFC; border:1px solid var(--border); border-radius:8px; padding:18px 22px; position:relative; }
+  .plane .label { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; font-weight:700; }
+  .plane h4 { margin:4px 0 6px 0; font-size:17px; }
+  .plane.gov { border-left:4px solid #7C3AED; }
+  .plane.ctrl { border-left:4px solid var(--green); }
+  .plane.data { border-left:4px solid var(--accent); }
+
+  /* maturity tiers */
+  .tier-row { display:grid; grid-template-columns:80px 1fr; align-items:start; gap:18px; padding:10px 0;
+              border-bottom:1px solid var(--border); }
+  .tier-row:last-child { border-bottom:none; }
+  .tier-num { background:var(--ink); color:#FFF; border-radius:8px; height:46px; width:60px;
+              display:flex; align-items:center; justify-content:center; font-weight:700; font-size:20px; }
+  .tier-num.t5 { background:#0B6E4F; }
+  .tier-num.t4 { background:#15803D; }
+  .tier-num.t3 { background:#65A30D; }
+  .tier-num.t2 { background:#D97706; }
+  .tier-num.t1 { background:#DC2626; }
+  .tier-num.t0 { background:#475569; }
+  .tier-text h5 { margin:0 0 2px 0; font-size:16px; }
+  .tier-text p { margin:0; font-size:13px; color:var(--ink-2); line-height:1.45; }
+
+  /* table */
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; color:var(--muted); font-weight:600; font-size:11px; padding:8px 10px;
+       text-transform:uppercase; letter-spacing:.06em; border-bottom:2px solid var(--border); }
+  td { padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+
+  .pill { display:inline-flex; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:600; }
+  .pill.g { background:#DCFCE7; color:#166534; }
+  .pill.a { background:#FEF3C7; color:#92400E; }
+  .pill.r { background:#FEE2E2; color:#991B1B; }
+  .pill.b { background:#DBEAFE; color:#1E40AF; }
+
+  /* dashboard preview */
+  .mini-dash { display:grid; grid-template-columns:1.2fr 1fr; gap:14px; }
+  .mini-card { background:#F8FAFC; border:1px solid var(--border); border-radius:8px; padding:14px; }
+  .big-num { font-size:42px; font-weight:700; }
+  .big-num.amber { color:#B45309; }
+  .big-num.green { color:#166534; }
+  .small-cap { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+
+  /* call to action / roadmap */
+  .timeline { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:18px; }
+  .tl-step { background:#F8FAFC; border-top:4px solid var(--accent); border-radius:6px; padding:14px 16px; }
+  .tl-step h4 { margin:0 0 4px 0; font-size:14px; }
+  .tl-step p { margin:0; font-size:13px; color:var(--ink-2); line-height:1.4; }
+  .tl-step .when { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-weight:600; }
+
+  /* print: each .slide becomes a page */
+  @media print {
+    html, body, .deck { background:#FFF; padding:0; gap:0; }
+    .slide { box-shadow:none; border-radius:0; width:100vw; height:100vh; page-break-after:always; }
+    /* Edge headless --print-to-pdf honors @page sizing */
+    @page { size: 1280px 720px; margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- SLIDE 1 — Cover -->
+<section class="slide cover">
+  <div class="slide-header"><span class="title">Continuous Monitoring GRC Program</span><span class="num">01 / 12</span></div>
+  <div class="slide-body">
+    <span class="tag">Director-level program brief</span>
+    <h1>Continuous Monitoring,<br>Built for Decisions.</h1>
+    <h2>Replacing point-in-time control assessment with ongoing, evidence-backed assurance. Aligned to NIST SP 800-137 and CA-7. Operated as a discipline, not a project.</h2>
+    <div class="footer-row">
+      <div><b style="color:#FFF;">Prepared for</b><br>CISO / Risk Committee</div>
+      <div><b style="color:#FFF;">Author</b><br>ConMon Program Director</div>
+      <div><b style="color:#FFF;">Period</b><br>2026 Q2 baseline</div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>github.com/ernestablankson-beep/Continuous-Monitoring-GRC</span><span>v1.0.0</span></div>
+</section>
+
+<!-- SLIDE 2 — The problem -->
+<section class="slide">
+  <div class="slide-header"><span class="title">Why now</span><span class="num">02 / 12</span></div>
+  <div class="slide-body">
+    <p class="lede">Point-in-time assessments age badly &mdash; and regulators have moved.</p>
+    <ul class="point-list">
+      <li><div class="marker">1</div><div><b>The threat curve outpaces the assessment curve.</b> A control validated in Q1 may be defeated by Q2. Annual / quarterly testing is lagging by design.</div></li>
+      <li><div class="marker">2</div><div><b>The asset curve outpaces the inventory curve.</b> Cloud-native organizations spin assets up and down hourly. A point-in-time inventory ages in hours.</div></li>
+      <li><div class="marker">3</div><div><b>Regulators have moved.</b> FedRAMP CONMON, FISMA, DORA Article 6, NYDFS 500.1a, PCI DSS 4.0 &sect;12.3.4, OMB M-22-09 &mdash; all expect ongoing validation.</div></li>
+      <li><div class="marker">4</div><div><b>Boards are asking different questions.</b> "How do you know it's working today?" is now the expected baseline, not the stretch ask.</div></li>
+    </ul>
+  </div>
+  <div class="slide-footer"><span>NIST SP 800-137 &middot; SP 800-53 CA-7 &middot; CSF 2.0</span><span>02</span></div>
+</section>
+
+<!-- SLIDE 3 — Scope and objectives -->
+<section class="slide">
+  <div class="slide-header"><span class="title">Program scope and objectives</span><span class="num">03 / 12</span></div>
+  <div class="slide-body">
+    <p class="lede">A defined scope, a small set of measurable objectives.</p>
+    <div class="two-col">
+      <div class="col-card">
+        <div class="label">Scope</div>
+        <h3>All Tier-1 systems and regulated workloads</h3>
+        <p>
+          Includes systems processing Restricted/Regulated data, FedRAMP boundary systems,
+          and any system designated in-scope by the Risk Committee.
+          Out-of-scope: pre-authorization, forensics, threat hunting beyond detective control validation.
+        </p>
+      </div>
+      <div class="col-card">
+        <div class="label">Year-1 objectives</div>
+        <h3>Coverage 95% &middot; Maturity 3.5 &middot; Detect 24h</h3>
+        <p>
+          &gt;=95% of cataloged controls actively monitored.
+          Composite automation maturity &gt;=3.5 / 5.0.
+          Mean time to detect a control deviation &lt;=24h.
+          &gt;=90% POA&amp;M items closed on time.
+        </p>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:18px;">
+      <div class="col-card">
+        <div class="label">Standards alignment</div>
+        <h3>NIST 800-137 / 800-53 CA-7 / CSF 2.0</h3>
+        <p>OSCAL-friendly catalog; FedRAMP CONMON cadence compatible; DORA / NYDFS / PCI 4.0 satisfied.</p>
+      </div>
+      <div class="col-card">
+        <div class="label">Operating model</div>
+        <h3>Three planes &middot; Monthly council &middot; Quarterly board</h3>
+        <p>Governance, Control, Data planes with named owners. Daily ops / weekly review / monthly council / quarterly executive + board.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>conmon-strategy.md &middot; conmon-program-charter.md</span><span>03</span></div>
+</section>
+
+<!-- SLIDE 4 — Three planes -->
+<section class="slide">
+  <div class="slide-header"><span class="title">Three planes</span><span class="num">04 / 12</span></div>
+  <div class="slide-body">
+    <p class="lede">Each plane has its own owner, cadence, and quality bar.</p>
+    <div class="planes">
+      <div class="plane gov">
+        <div class="label">Governance plane</div>
+        <h4>Strategy &middot; Charter &middot; Risk appetite &middot; Maturity scoring &middot; Executive reporting</h4>
+        <p style="margin:0; color:var(--ink-2); font-size:14px;">Annually + quarterly. Sets the floor and ceiling everyone else operates within.</p>
+      </div>
+      <div class="plane ctrl">
+        <div class="label">Control plane</div>
+        <h4>Catalog &middot; Monitoring plans &middot; Findings / POA&amp;M &middot; Risk acceptances</h4>
+        <p style="margin:0; color:var(--ink-2); font-size:14px;">Daily / weekly / monthly. Where most of the operational work lives.</p>
+      </div>
+      <div class="plane data">
+        <div class="label">Data plane</div>
+        <h4>Telemetry sources &middot; Pipelines &middot; Evidence store &middot; GRC platform</h4>
+        <p style="margin:0; color:var(--ink-2); font-size:14px;">Continuous. Pipeline health is itself a monitored control.</p>
+      </div>
+    </div>
+    <p style="margin-top:18px; color:var(--ink-2); font-size:14px;">
+      Weak governance manifests as drift. Weak control plane manifests as noise.
+      Weak data plane manifests as theatre. All three must be strong.
+    </p>
+  </div>
+  <div class="slide-footer"><span>diagrams/conmon-data-flow.html</span><span>04</span></div>
+</section>
+
+<!-- SLIDE 5 — Catalog and frequencies -->
+<section class="slide">
+  <div class="slide-header"><span class="title">Control catalog and frequencies</span><span class="num">05 / 12</span></div>
+  <div class="slide-body">
+    <p class="lede">Every control gets a defensible monitoring cadence &mdash; harm-window driven, not "as often as the tool refreshes".</p>
+    <table>
+      <thead>
+        <tr><th>Tier</th><th>Cadence</th><th>Pattern</th><th>Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>F1</b></td><td>Continuous (&lt;5 min)</td><td>Streaming + automated rule</td><td>SI-4, AU-2, AU-6, CM-2 (drift)</td></tr>
+        <tr><td><b>F2</b></td><td>Daily</td><td>Scheduled scan + dashboard refresh</td><td>CM-8, RA-5, AC-2, IA-2</td></tr>
+        <tr><td><b>F3</b></td><td>Weekly</td><td>Aggregation + review</td><td>CA-7 program review, AU-6 tuning</td></tr>
+        <tr><td><b>F4</b></td><td>Monthly</td><td>Sampling + walk-through</td><td>CP-2, IR-3 rotation, PE-6</td></tr>
+        <tr><td><b>F5</b></td><td>Quarterly</td><td>Assessment with documentation</td><td>CA-2 sampling, MA-6, SA-9</td></tr>
+        <tr><td><b>F6</b></td><td>Annual</td><td>Full re-assessment</td><td>PL-1, PE-3 policy, training cycles</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px; color:var(--ink-2); font-size:14px;">
+      Catalog of 20 representative controls ships in the workbook; the full method is in <code>docs/control-monitoring-frequencies.md</code>.
+    </p>
+  </div>
+  <div class="slide-footer"><span>F1-F6 reference &middot; per-control plans in templates/</span><span>05</span></div>
+</section>
+
+<!-- SLIDE 6 — Maturity model -->
+<section class="slide">
+  <div class="slide-header"><span class="title">Automation maturity model</span><span class="num">06 / 12</span></div>
+  <div class="slide-body">
+    <p class="lede">Five tiers, scored on five dimensions, binding tier = min across dimensions.</p>
+    <div class="tier-row"><div class="tier-num t5">5</div><div class="tier-text"><h5>Self-attesting</h5><p>Control runs, attests its own state, GRC artifact produced without human touch. Example: IaC pipeline blocks non-compliant merges and signs the attestation.</p></div></div>
+    <div class="tier-row"><div class="tier-num t4">4</div><div class="tier-text"><h5>Actioned</h5><p>Collection + evaluation + routine response automated. SOAR plays routine remediations; humans handle exceptions.</p></div></div>
+    <div class="tier-row"><div class="tier-num t3">3</div><div class="tier-text"><h5>Evaluated</h5><p>Collected + automatically compared to rule. Deviations flagged and routed; response human.</p></div></div>
+    <div class="tier-row"><div class="tier-num t2">2</div><div class="tier-text"><h5>Collected</h5><p>Telemetry collected automatically into a structured store. Evaluation, routing, response human.</p></div></div>
+    <div class="tier-row"><div class="tier-num t1">1</div><div class="tier-text"><h5>Manual + Periodic</h5><p>Control monitored on a defined cadence by a human. Evidence is a screenshot, an export, or a meeting note.</p></div></div>
+    <div class="tier-row"><div class="tier-num t0">0</div><div class="tier-text"><h5>Ad-hoc</h5><p>Control runs; evidence generated only when someone asks. No defined frequency.</p></div></div>
+  </div>
+  <div class="slide-footer"><span>docs/automation-maturity-model.md &middot; tier = min(5 dimensions)</span><span>06</span></div>
+</section>
+
+<!-- SLIDE 7 — CA-7 worked example -->
+<section class="slide">
+  <div class="slide-header"><span class="title">CA-7 worked example: CM-2 baseline configuration</span><span class="num">07 / 12</span></div>
+  <div class="slide-body">
+    <p class="lede">One control, end-to-end through CA-7 (a) - (g).</p>
+    <table>
+      <tbody>
+        <tr><td style="width:160px;"><b>(a) Metrics</b></td><td>% accounts whose baseline matches IaC (&gt;=98%); drift detection latency (&lt;=15 min); auto-remediate within 1h (&gt;=85%)</td></tr>
+        <tr><td><b>(b) Frequency</b></td><td>F1 Continuous (CSPM every 5 min); IaC scan on every PR; daily drift report; quarterly baseline review</td></tr>
+        <tr><td><b>(c) Assessments</b></td><td>Pre-deployment (IaC scanner, blocks non-compliant merges) + post-deployment (CSPM, evaluates live state)</td></tr>
+        <tr><td><b>(d) Monitoring</b></td><td>Per-account daily scorecard; enterprise drift trend; top-10 drift sources by team</td></tr>
+        <tr><td><b>(e) Correlation</b></td><td>Drift correlated with change records; recurring drift on same resource flagged as systemic; cross-account clusters elevated</td></tr>
+        <tr><td><b>(f) Response</b></td><td>Critical (public exposure): auto-remediate via SOAR; High: route to owner; Medium / Low: ticket aged per SLA</td></tr>
+        <tr><td><b>(g) Reporting</b></td><td>Daily to owner; weekly to ops; monthly to council; quarterly to executive + board scorecard</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px; color:var(--ink-2); font-size:14px;">
+      Three more examples (AU-6, SI-4, AC-2) with the same structure in <code>docs/ca-7-examples.md</code>, each with at least one named failure-mode scenario.
+    </p>
+  </div>
+  <div class="slide-footer"><span>Tier 4 today &middot; Path to 5: auto-remediate medium severity + signed attestations</span><span>07</span></div>
+</section>
+
+<!-- SLIDE 8 — Evidence workflows -->
+<section class="slide">
+  <div class="slide-header"><span class="title">Evidence workflows</span><span class="num">08 / 12</span></div>
+  <div class="slide-body">
+    <p class="lede">Every piece of evidence is Current, Complete, Attributable, Immutable, Discoverable.</p>
+    <div class="three-col">
+      <div class="col-card">
+        <div class="label">Source</div>
+        <h3>Where the control runs</h3>
+        <p>SIEM, CSPM, EDR, IGA, scanners, ITSM, HRIS, IaC pipelines. Versioned in the catalog.</p>
+      </div>
+      <div class="col-card">
+        <div class="label">Pipeline</div>
+        <h3>Collect &middot; normalize &middot; enrich</h3>
+        <p>Common schema (control ID, asset, timestamp, state, payload). Pipeline health is itself a monitored control.</p>
+      </div>
+      <div class="col-card">
+        <div class="label">Evidence store</div>
+        <h3>Immutable &middot; hashed &middot; indexed</h3>
+        <p>Append-only; SHA-256 per record; indexed by control + time + system; retention per regulator.</p>
+      </div>
+    </div>
+    <div class="three-col" style="margin-top:18px;">
+      <div class="col-card">
+        <div class="label">Consumer 1</div>
+        <h3>GRC platform &amp; dashboards</h3>
+        <p>Reads from evidence store. Catalog rows bound to records with freshness, band, owner.</p>
+      </div>
+      <div class="col-card">
+        <div class="label">Consumer 2</div>
+        <h3>Auditor (1L / 2L / 3L)</h3>
+        <p>Read-only self-service over scoped evidence; access path exercised quarterly.</p>
+      </div>
+      <div class="col-card">
+        <div class="label">Consumer 3</div>
+        <h3>Authorizing official / regulator</h3>
+        <p>POA&amp;M, ATO refresh, regulator response via Legal channels.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>docs/evidence-workflows.md &middot; diagrams/siem-grc-integration.html</span><span>08</span></div>
+</section>
+
+<!-- SLIDE 9 — Dashboard preview -->
+<section class="slide">
+  <div class="slide-header"><span class="title">What the dashboard answers</span><span class="num">09 / 12</span></div>
+  <div class="slide-body">
+    <p class="lede">A single landscape page; refreshed daily; powers the monthly council and the quarterly executive review.</p>
+    <div class="mini-dash">
+      <div class="mini-card">
+        <div class="small-cap">Composite cyber risk</div>
+        <div class="big-num amber">31</div>
+        <div style="color:var(--muted); font-size:13px;">Amber band &middot; down 3 pts QoQ &middot; 12-month trend below</div>
+        <svg width="100%" height="60" viewBox="0 0 360 60" style="margin-top:8px;">
+          <polyline fill="none" stroke="#2563EB" stroke-width="2.5" points="0,12 30,18 60,24 90,28 120,34 150,38 180,40 210,40 240,38 270,34 300,30 330,26 360,28"/>
+        </svg>
+      </div>
+      <div class="mini-card">
+        <div class="small-cap">Automation maturity</div>
+        <div class="big-num green">3.6</div>
+        <div style="color:var(--muted); font-size:13px;">Year-1 target 3.5 achieved &middot; tracking to 4.0 by Y3</div>
+        <div style="margin-top:8px; display:flex; gap:6px;">
+          <span class="pill g">AC 3.8</span>
+          <span class="pill g">AU 4.4</span>
+          <span class="pill g">CM 4.0</span>
+          <span class="pill a">IR 2.8</span>
+          <span class="pill r">SR 2.3</span>
+        </div>
+      </div>
+    </div>
+    <div class="mini-dash" style="margin-top:14px;">
+      <div class="mini-card">
+        <div class="small-cap">Control coverage</div>
+        <div class="big-num green">96%</div>
+        <div style="color:var(--muted); font-size:13px;">186 of 194 cataloged controls with active monitoring</div>
+      </div>
+      <div class="mini-card">
+        <div class="small-cap">Evidence freshness</div>
+        <div class="big-num green">97/100</div>
+        <div style="color:var(--muted); font-size:13px;">TPRM watchpoint (88% within SLA); all other sources &gt;=92%</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>dashboards/conmon-dashboard-mockup.html &middot; conmon-dashboard-spec.md</span><span>09</span></div>
+</section>
+
+<!-- SLIDE 10 — Operating rhythm -->
+<section class="slide">
+  <div class="slide-header"><span class="title">Operating rhythm</span><span class="num">10 / 12</span></div>
+  <div class="slide-body">
+    <p class="lede">Daily ops, weekly review, monthly council, quarterly executive + board, annual strategy refresh.</p>
+    <table>
+      <thead>
+        <tr><th>Cadence</th><th>Activity</th><th>Owner</th><th>Output</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Daily</b></td><td>Automated telemetry refresh; new high-severity findings triaged</td><td>Evidence Engineer + Control Owners</td><td>Updated dashboards; acknowledged tickets</td></tr>
+        <tr><td><b>Weekly</b></td><td>ConMon Ops review (30 min); pipeline health</td><td>Operations Manager</td><td>Aging-evidence list closed</td></tr>
+        <tr><td><b>Monthly</b></td><td>ConMon Council (60 min); metrics scorecard; POA&amp;M roll-up</td><td>Program Director</td><td>Council minutes; submitted POA&amp;M</td></tr>
+        <tr><td><b>Quarterly</b></td><td>Executive review; board pack section; maturity self-assessment</td><td>Program Director + CISO</td><td>Exec readout; board pack; maturity scorecard</td></tr>
+        <tr><td><b>Annually</b></td><td>Strategy refresh; catalog re-baseline; third-line audit</td><td>Program Director + Internal Audit</td><td>Strategy v(n+1); audit report</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px; color:var(--ink-2); font-size:14px;">
+      The rhythm is the program. Skip a beat and the program drifts.
+    </p>
+  </div>
+  <div class="slide-footer"><span>docs/conmon-strategy.md S7 &middot; charter S5</span><span>10</span></div>
+</section>
+
+<!-- SLIDE 11 — First 90 days / roadmap -->
+<section class="slide">
+  <div class="slide-header"><span class="title">First 90 days</span><span class="num">11 / 12</span></div>
+  <div class="slide-body">
+    <p class="lede">A realistic stand-up plan. Each quarter has a defined deliverable.</p>
+    <div class="timeline">
+      <div class="tl-step">
+        <div class="when">Weeks 1-2</div>
+        <h4>Charter + strategy approval</h4>
+        <p>Adapt the charter; obtain CISO sign-off. Bind to risk appetite. Identify Program Director and Operations Manager.</p>
+      </div>
+      <div class="tl-step">
+        <div class="when">Weeks 3-6</div>
+        <h4>Control catalog + frequencies</h4>
+        <p>Populate the catalog from in-scope systems. Apply the rubric to set per-control frequencies. Named owners.</p>
+      </div>
+      <div class="tl-step">
+        <div class="when">Weeks 7-10</div>
+        <h4>Evidence pipelines stood up</h4>
+        <p>Wire SIEM / CSPM / IGA / ITSM into the evidence store. Pipeline health monitoring live. First scorecard ready.</p>
+      </div>
+      <div class="tl-step">
+        <div class="when">Weeks 11-12</div>
+        <h4>Dashboard + first executive review</h4>
+        <p>Dashboard published. First monthly council convened. Executive review with baseline scorecard.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:32px; color:var(--ink);">Investments in the first year</h3>
+    <ul class="point-list">
+      <li><div class="marker">$</div><div><b>People.</b> 1 Program Director (existing GRC leader), 1 Operations Manager, 1-2 Evidence Engineers (often borrowed from platform/SRE).</div></li>
+      <li><div class="marker">$</div><div><b>Tooling.</b> Reuses your existing SIEM, CSPM, GRC, scanners. New consumption typically modest.</div></li>
+      <li><div class="marker">$</div><div><b>Audit / assurance.</b> One annual third-line review; budgeted as standing item.</div></li>
+    </ul>
+  </div>
+  <div class="slide-footer"><span>Sustained from Y1 onward; refresh annually</span><span>11</span></div>
+</section>
+
+<!-- SLIDE 12 — Closing / call to action -->
+<section class="slide cover">
+  <div class="slide-header"><span class="title">In closing</span><span class="num">12 / 12</span></div>
+  <div class="slide-body">
+    <span class="tag">Decisions, not dashboards</span>
+    <h1 style="font-size:46px;">Continuous monitoring is a rhythm,<br>not a project.</h1>
+    <h2>One catalog. Defensible cadences. Five-tier maturity. CA-7 worked end-to-end. Evidence engineered. A small set of metrics that drive decisions.</h2>
+    <div style="margin-top:36px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px;">
+      <div style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.15); border-radius:8px; padding:14px;">
+        <div style="color:#94A3B8; font-size:11px; text-transform:uppercase; letter-spacing:.06em; font-weight:600;">Ask 1</div>
+        <div style="color:#FFF; font-size:16px; margin-top:6px;">Approve the charter and Year-1 objectives</div>
+      </div>
+      <div style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.15); border-radius:8px; padding:14px;">
+        <div style="color:#94A3B8; font-size:11px; text-transform:uppercase; letter-spacing:.06em; font-weight:600;">Ask 2</div>
+        <div style="color:#FFF; font-size:16px; margin-top:6px;">Fund the Operations Manager + Evidence Engineer roles</div>
+      </div>
+      <div style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.15); border-radius:8px; padding:14px;">
+        <div style="color:#94A3B8; font-size:11px; text-transform:uppercase; letter-spacing:.06em; font-weight:600;">Ask 3</div>
+        <div style="color:#FFF; font-size:16px; margin-top:6px;">Endorse the monthly council + quarterly board cadence</div>
+      </div>
+    </div>
+    <div style="margin-top:36px; color:#94A3B8; font-size:14px;">
+      Questions and discussion. Backup slides in the artifact set: dashboard mockup, heatmap, sample evidence flow, NIST mapping, Python utilities.
+    </div>
+  </div>
+  <div class="slide-footer"><span>github.com/ernestablankson-beep/Continuous-Monitoring-GRC</span><span>Thank you</span></div>
+</section>
+
+</div>
+</body>
+</html>

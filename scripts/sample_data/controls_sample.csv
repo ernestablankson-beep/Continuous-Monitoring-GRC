@@ -1,0 +1,21 @@
+control_id,name,family,frequency_tier,direction,unit,green_threshold,amber_threshold,red_threshold,critical_threshold,current_value,owner,criticality,automation_collection,automation_evaluation,automation_routing,automation_response,automation_attestation,nist_csf,evidence_freshness_days,evidence_sla_days,findings_open,findings_aged
+AC-2,Account Management,AC,F2,higher_is_better,%,99,95,90,90,99.7,A. Williams,High,4,4,3,2,3,PR.AA-01,1,7,3,0
+AC-2(12),Account Monitoring - Atypical Usage,AC,F1,lower_is_better,count,0,5,15,15,1,A. Williams,High,5,5,5,4,4,PR.AA-05,0,1,1,0
+AC-6,Least Privilege,AC,F2,higher_is_better,%,95,90,80,80,93.0,A. Williams,High,4,4,3,2,3,PR.AA-05,2,7,2,0
+AU-2,Event Logging,AU,F1,higher_is_better,%,99,95,90,90,99.9,SecOps,Critical,5,5,5,4,5,PR.PS-04,0,1,0,0
+AU-6,Audit Review,AU,F1,lower_is_better,hours,4,12,24,24,3.7,SecOps,Critical,5,5,4,3,4,DE.AE-02,0,1,5,0
+AU-9,Protect Audit Information,AU,F2,higher_is_better,%,99,95,90,90,100,SecOps,High,5,5,5,4,5,PR.DS-01,1,7,0,0
+CA-2,Control Assessments,CA,F5,lower_is_better,findings,5,15,30,30,12,GRC,Medium,2,3,3,2,3,GV.OV-03,30,90,7,1
+CA-5,POA&M,CA,F2,lower_is_better,count,5,15,30,30,18,GRC,Medium,4,5,4,3,4,GV.OV-03,1,7,18,3
+CA-7,Continuous Monitoring,CA,F1,higher_is_better,%,95,85,75,75,96,Program Director,Critical,4,4,4,3,4,GV.OV-03,1,1,1,0
+CM-2,Baseline Configuration,CM,F1,higher_is_better,%,98,90,80,80,98.5,Cloud Sec,High,5,5,5,4,4,PR.PS-01,0,1,9,2
+CM-3,Configuration Change Control,CM,F2,higher_is_better,%,95,90,85,85,94.0,Cloud Sec,Medium,4,4,4,3,4,PR.PS-01,2,7,5,0
+CM-8,System Component Inventory,CM,F2,higher_is_better,%,98,95,90,90,97.5,IT Ops,Medium,5,5,4,3,4,ID.AM-01,1,7,8,1
+CP-4,Contingency Plan Testing,CP,F6,higher_is_better,%,90,80,70,70,85,BCM Lead,Medium,2,2,2,2,3,RC.RP-01,30,90,2,1
+IA-2(1),MFA on Privileged,IA,F2,higher_is_better,%,99,95,90,90,99.7,A. Williams,High,5,5,5,4,5,PR.AA-03,1,7,2,0
+IR-4,Incident Handling,IR,F3,lower_is_better,reopen,2,5,10,10,1,IR Lead,High,3,3,3,3,3,RS.MA-04,3,7,3,0
+PE-6,Monitor Physical Access,PE,F4,lower_is_better,gaps,2,5,10,10,3,Facilities,Medium,2,2,2,2,3,DE.CM-02,15,30,2,0
+RA-5,Vulnerability Scanning,RA,F2,higher_is_better,%,95,85,75,75,93.0,Vuln Mgmt,High,5,5,5,3,4,ID.RA-01,1,7,38,4
+SI-4,System Monitoring,SI,F1,higher_is_better,%,99,95,90,90,99.5,SecOps,Critical,5,5,4,3,5,DE.CM-01,0,1,19,2
+SI-7,Software Integrity,SI,F2,higher_is_better,%,99,95,90,90,99.0,Endpoint,High,4,4,4,3,4,PR.DS-06,1,7,2,0
+SR-6,Supplier Assessments,SR,F4,higher_is_better,%,98,90,80,80,89.6,TPRM,High,2,3,3,2,3,GV.SC-04,30,30,12,8

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ConMon Data Flow &mdash; Three Planes</title>
+<style>
+  :root { --ink:#0F172A; --muted:#64748B; --border:#E5E7EB; --bg:#F8FAFC; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; }
+  .page { max-width:1280px; margin:0 auto; padding:24px 24px 40px; }
+  h1 { margin:0 0 4px 0; font-size:22px; }
+  .sub { color:var(--muted); margin-bottom:18px; font-size:13px; }
+  .card { background:#fff; border:1px solid var(--border); border-radius:8px; padding:18px; box-shadow:0 1px 2px rgba(15,23,42,.06); }
+  .footnote { margin-top:12px; color:var(--muted); font-size:12px; }
+  @media print { body{background:#fff;} .page{padding:0;} .card{border:none; box-shadow:none; padding:0;} }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>ConMon Data Flow &mdash; Three Planes</h1>
+  <div class="sub">Governance, control, and data planes &mdash; with the cadence each plane operates on.</div>
+  <div class="card">
+<svg viewBox="0 0 1240 700" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Governance plane -->
+  <rect x="60" y="40" width="1120" height="160" rx="10" fill="#FAF5FF" stroke="#6B21A8" stroke-dasharray="6 4"/>
+  <text x="78" y="64" font-weight="700" font-size="14" fill="#6B21A8">GOVERNANCE PLANE</text>
+  <text x="78" y="82" font-size="11" fill="#475569">Annual strategy review + quarterly executive review + board pack section</text>
+
+  <g transform="translate(100,100)">
+    <rect width="200" height="80" rx="6" fill="#fff" stroke="#6B21A8"/>
+    <text x="100" y="22" text-anchor="middle" font-weight="700">Strategy &amp; Charter</text>
+    <text x="100" y="42" text-anchor="middle" fill="#475569" font-size="11">conmon-strategy.md</text>
+    <text x="100" y="58" text-anchor="middle" fill="#475569" font-size="11">conmon-program-charter.md</text>
+    <text x="100" y="74" text-anchor="middle" fill="#475569" font-size="11">Reviewed annually</text>
+  </g>
+  <g transform="translate(330,100)">
+    <rect width="200" height="80" rx="6" fill="#fff" stroke="#6B21A8"/>
+    <text x="100" y="22" text-anchor="middle" font-weight="700">Risk Appetite</text>
+    <text x="100" y="42" text-anchor="middle" fill="#475569" font-size="11">Org-level appetite cascade</text>
+    <text x="100" y="58" text-anchor="middle" fill="#475569" font-size="11">into ConMon thresholds</text>
+    <text x="100" y="74" text-anchor="middle" fill="#475569" font-size="11">Reviewed annually</text>
+  </g>
+  <g transform="translate(560,100)">
+    <rect width="200" height="80" rx="6" fill="#fff" stroke="#6B21A8"/>
+    <text x="100" y="22" text-anchor="middle" font-weight="700">Maturity Scoring</text>
+    <text x="100" y="42" text-anchor="middle" fill="#475569" font-size="11">automation-maturity-model.md</text>
+    <text x="100" y="58" text-anchor="middle" fill="#475569" font-size="11">Self-assessed quarterly</text>
+    <text x="100" y="74" text-anchor="middle" fill="#475569" font-size="11">Audited annually</text>
+  </g>
+  <g transform="translate(790,100)">
+    <rect width="200" height="80" rx="6" fill="#fff" stroke="#6B21A8"/>
+    <text x="100" y="22" text-anchor="middle" font-weight="700">Executive Reporting</text>
+    <text x="100" y="42" text-anchor="middle" fill="#475569" font-size="11">Monthly scorecard,</text>
+    <text x="100" y="58" text-anchor="middle" fill="#475569" font-size="11">quarterly exec review,</text>
+    <text x="100" y="74" text-anchor="middle" fill="#475569" font-size="11">quarterly board pack</text>
+  </g>
+
+  <!-- Governance -> Control -->
+  <line x1="620" y1="200" x2="620" y2="240" stroke="#475569" marker-end="url(#arr)"/>
+  <text x="640" y="225" font-size="11" fill="#475569">policies bound to controls</text>
+
+  <!-- Control plane -->
+  <rect x="60" y="240" width="1120" height="160" rx="10" fill="#ECFDF5" stroke="#047857" stroke-dasharray="6 4"/>
+  <text x="78" y="264" font-weight="700" font-size="14" fill="#047857">CONTROL PLANE</text>
+  <text x="78" y="282" font-size="11" fill="#475569">Monthly council + weekly ops review + daily owner action queues</text>
+
+  <g transform="translate(100,300)">
+    <rect width="200" height="80" rx="6" fill="#fff" stroke="#047857"/>
+    <text x="100" y="22" text-anchor="middle" font-weight="700">Control Catalog</text>
+    <text x="100" y="42" text-anchor="middle" fill="#475569" font-size="11">NIST 800-53 mapped</text>
+    <text x="100" y="58" text-anchor="middle" fill="#475569" font-size="11">Frequencies, owners,</text>
+    <text x="100" y="74" text-anchor="middle" fill="#475569" font-size="11">automation tiers</text>
+  </g>
+  <g transform="translate(330,300)">
+    <rect width="200" height="80" rx="6" fill="#fff" stroke="#047857"/>
+    <text x="100" y="22" text-anchor="middle" font-weight="700">Monitoring Plans</text>
+    <text x="100" y="42" text-anchor="middle" fill="#475569" font-size="11">Per-control plan;</text>
+    <text x="100" y="58" text-anchor="middle" fill="#475569" font-size="11">CA-7 a-g coverage;</text>
+    <text x="100" y="74" text-anchor="middle" fill="#475569" font-size="11">Reviewed annually</text>
+  </g>
+  <g transform="translate(560,300)">
+    <rect width="200" height="80" rx="6" fill="#fff" stroke="#047857"/>
+    <text x="100" y="22" text-anchor="middle" font-weight="700">Findings &amp; POA&amp;M</text>
+    <text x="100" y="42" text-anchor="middle" fill="#475569" font-size="11">Aged by severity;</text>
+    <text x="100" y="58" text-anchor="middle" fill="#475569" font-size="11">Treatment plans tracked;</text>
+    <text x="100" y="74" text-anchor="middle" fill="#475569" font-size="11">Council review monthly</text>
+  </g>
+  <g transform="translate(790,300)">
+    <rect width="200" height="80" rx="6" fill="#fff" stroke="#047857"/>
+    <text x="100" y="22" text-anchor="middle" font-weight="700">Risk Acceptances</text>
+    <text x="100" y="42" text-anchor="middle" fill="#475569" font-size="11">Time-bound,</text>
+    <text x="100" y="58" text-anchor="middle" fill="#475569" font-size="11">authority-appropriate,</text>
+    <text x="100" y="74" text-anchor="middle" fill="#475569" font-size="11">visible to board</text>
+  </g>
+
+  <!-- Control -> Data -->
+  <line x1="620" y1="400" x2="620" y2="440" stroke="#475569" marker-end="url(#arr)"/>
+  <text x="640" y="425" font-size="11" fill="#475569">controls require evidence</text>
+
+  <!-- Data plane -->
+  <rect x="60" y="440" width="1120" height="200" rx="10" fill="#EFF6FF" stroke="#1E40AF" stroke-dasharray="6 4"/>
+  <text x="78" y="464" font-weight="700" font-size="14" fill="#1E40AF">DATA PLANE</text>
+  <text x="78" y="482" font-size="11" fill="#475569">Real-time telemetry + daily scans + ad-hoc attestations; pipeline health continuously monitored</text>
+
+  <g transform="translate(100,500)">
+    <rect width="220" height="80" rx="6" fill="#fff" stroke="#1E40AF"/>
+    <text x="110" y="22" text-anchor="middle" font-weight="700">Telemetry sources</text>
+    <text x="110" y="42" text-anchor="middle" fill="#475569" font-size="11">SIEM / EDR / CSPM /</text>
+    <text x="110" y="58" text-anchor="middle" fill="#475569" font-size="11">IGA / Vuln / CMDB /</text>
+    <text x="110" y="74" text-anchor="middle" fill="#475569" font-size="11">ITSM / HRIS / DMS</text>
+  </g>
+  <g transform="translate(350,500)">
+    <rect width="220" height="80" rx="6" fill="#fff" stroke="#1E40AF"/>
+    <text x="110" y="22" text-anchor="middle" font-weight="700">Pipelines</text>
+    <text x="110" y="42" text-anchor="middle" fill="#475569" font-size="11">Collect -&gt; normalize -&gt; enrich</text>
+    <text x="110" y="58" text-anchor="middle" fill="#475569" font-size="11">Pipeline health = control</text>
+    <text x="110" y="74" text-anchor="middle" fill="#475569" font-size="11">monitored continuously</text>
+  </g>
+  <g transform="translate(600,500)">
+    <rect width="220" height="80" rx="6" fill="#fff" stroke="#1E40AF"/>
+    <text x="110" y="22" text-anchor="middle" font-weight="700">Evidence store</text>
+    <text x="110" y="42" text-anchor="middle" fill="#475569" font-size="11">Immutable, hashed,</text>
+    <text x="110" y="58" text-anchor="middle" fill="#475569" font-size="11">indexed by control + time</text>
+    <text x="110" y="74" text-anchor="middle" fill="#475569" font-size="11">Retention per regulator</text>
+  </g>
+  <g transform="translate(850,500)">
+    <rect width="220" height="80" rx="6" fill="#fff" stroke="#1E40AF"/>
+    <text x="110" y="22" text-anchor="middle" font-weight="700">GRC platform</text>
+    <text x="110" y="42" text-anchor="middle" fill="#475569" font-size="11">Reads from evidence store;</text>
+    <text x="110" y="58" text-anchor="middle" fill="#475569" font-size="11">drives dashboards,</text>
+    <text x="110" y="74" text-anchor="middle" fill="#475569" font-size="11">POA&amp;M, OSCAL exports</text>
+  </g>
+
+  <!-- Data -> Governance feedback -->
+  <line x1="1090" y1="500" x2="1090" y2="180" stroke="#D97706" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="1100" y="340" font-size="11" fill="#D97706" transform="rotate(-90 1100 340)">measured outcomes feed back to strategy</text>
+
+</svg>
+    <div class="footnote">
+      The three planes have different owners and operate on different cadences. A weak data plane manifests as governance theatre;
+      a weak control plane manifests as data noise; weak governance manifests as drift across both.
+    </div>
+  </div>
+</div>
+</body>
+</html>

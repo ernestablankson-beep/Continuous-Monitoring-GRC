@@ -1,0 +1,87 @@
+# ---------------------------------------------------------------------------
+# Continuous Monitoring GRC Program - .gitignore
+# ---------------------------------------------------------------------------
+
+# Live evidence and operational data — never commit
+data/
+exports/
+evidence/live/
+poam/active/
+*-live.*
+*-LIVE.*
+*-INTERNAL.*
+*-CONFIDENTIAL*
+*-RESTRICTED*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Office lock/temp
+~$*
+*.~xlsx
+*.~docx
+*.~pptx
+
+# Power BI working files (commit only the build pack, not .pbix with data)
+*.pbix
+*.pbit
+
+# Common data formats — commit only the named sample CSVs
+*.csv
+*.tsv
+*.parquet
+!scripts/sample_data/*.csv
+!**/sample-data.csv
+!**/example*.csv
+!**/templates/*.csv
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials/
+*_secret
+*_secrets
+*.token
+
+# IDE / Editors
+.vscode/
+.idea/
+*.iml
+.cursor/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+ehthumbs.db
+
+# Build / docs builds
+site/
+_site/
+docs/_build/
+docs/build/
+
+# Logs and temp
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.swp
+*~
